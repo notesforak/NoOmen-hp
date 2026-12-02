@@ -55,7 +55,7 @@ I did not build all of this from nothing. NoOmen puts two free open-source proje
 
 - **Battery limit:** taken from [hp-charge-limit-rs](https://github.com/kralonur/hp-charge-limit-rs) by kralonur, which is already written in Rust. I started from it and changed it.
 - **Omen page (modes, fans, lighting):** a Rust port of [Ohman](https://github.com/P4R1H/Ohman) by P4R1H, which is written in C#. The ideas and the firmware commands are theirs.
-- **One window, Screen time and the look:** added for NoOmen, built with help from Claude (AI). The battery limiter and Omen now live in one Rust app with one new interface, built with [GPUI](https://www.gpui.rs) (the framework behind the Zed editor) through the gpui-kit library.
+- **One window, Screen time and the look:** added for NoOmen, built with help from Claude. The battery limiter and Omen now live in one Rust app with one new interface, built with [GPUI](https://www.gpui.rs) (the framework behind the Zed editor) through the gpui-kit library.
 - **Small extras:** the optional PawnIO driver (namazso), a game-name list (CapFrameX) and the fonts. They are not mine and are listed with their licences in Credits below.
 
 Thank you to everyone above. Without their work this app would not exist.
@@ -266,7 +266,7 @@ settings change you did not expect.
 
 ## Declaration (how it was made)
 
-This project was built with a lot of help from AI. The code was written and edited with **Claude** (by Anthropic) working from
+This project was built with a lot of help from AI. The code was written and edited with **Claude**  working from
 the author's instructions, on top of the existing open-source projects listed under Credits. It has **not** been independently
 reviewed or security-audited, and it has **not** been tested on a range of laptops. Please read the code yourself before you trust
 it, and report anything that looks wrong.
