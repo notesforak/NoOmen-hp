@@ -169,7 +169,8 @@ The battery part is inherited from hp-charge-limit-rs, and these points come fro
 
 ## Which laptops?
 
-Built for HP OMEN and Victus laptops. It was developed and tested on a **Victus 16 (RTX 3050)**. Controls that a laptop's
+Built for HP OMEN and Victus laptops **only**. On other brands the battery limiter will not work, because it needs HP's firmware
+interface, and the Omen page has nothing to control. It was developed and tested on a **Victus 16 (RTX 3050)**. Controls that a laptop's
 firmware does not offer are hidden or read-only, and other models are not tested. The battery limit needs firmware that allows
 charge control, and not every HP model does: run the read-only diagnostics on the Battery page first.
 The tested models, and the boards that upstream users confirmed for the battery limit, are listed in [docs/laptops.md](docs/laptops.md).
@@ -272,6 +273,9 @@ it, and report anything that looks wrong.
 
 The author is a user of these laptops and not a professional firmware engineer, and cannot promise support or fixes. Bug reports and
 laptop reports are welcome, but replies and fixes may be slow or may not come.
+
+This is a hobby project, not a product. **New releases may be rare, or may not come at all.** Do not count on updates, new
+features or support for new laptop models.
 
 Tools used: Claude (Anthropic) for writing and reviewing code and documents; the Rust language and its libraries (see
 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)); GitHub and GitHub Actions for hosting and builds. The firmware commands come
