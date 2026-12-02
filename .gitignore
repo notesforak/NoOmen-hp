@@ -1,0 +1,39 @@
+# Build output
+/target/
+/gui/target/
+/desktop/target/
+/ohman-rs/target/
+/dist/
+/ohman-rs/dist/
+build_log*.txt
+
+# Files the app writes next to the exe (personal data, never upload)
+noomen.state
+noomen.log
+noomen.log.1
+tray.log
+ohman.state
+ohman.log
+support-info.txt
+support_report.txt
+report_out.txt
+driver.txt
+driver-check.txt
+reset-backup-*/
+bench/runs/
+*.state
+*.log
+*.mp4
+
+# Secrets, never upload
+.env
+*.pem
+*.pfx
+*.key
+
+# Editor / OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

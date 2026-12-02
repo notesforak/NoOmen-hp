@@ -1,0 +1,70 @@
+name: My laptop
+description: Tell us what works and what does not on your HP laptop (works, partly works or fails)
+title: "Laptop: <model> (board XXXX)"
+labels: ["laptop"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you, this is the most useful thing anyone can send. NoOmen was tested on one machine only
+        (Victus 16, RTX 3050), so every other model helps. The list is in docs/laptops.md in this repository.
+        Attach the file made by **Omen > Settings > Report Issue**, and read it first for anything personal.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: As printed on the laptop or in its Windows settings.
+      placeholder: HP Victus 16-s0xxx
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Board id
+      description: Inside the Report Issue file, or `(Get-CimInstance Win32_BaseBoard).Product` in PowerShell.
+      placeholder: 8C58
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: NoOmen version
+      description: Shown at the top of the About page.
+    validations:
+      required: true
+  - type: checkboxes
+    id: battery
+    attributes:
+      label: Battery
+      description: Tick only what you actually saw happen. An unticked box is data too.
+      options:
+        - label: The Diagnostics button said my firmware allows charge control
+        - label: Charging stopped at the stop level I set
+        - label: Charging started again at the start level
+        - label: Charge to full worked, and limiting came back after it
+  - type: checkboxes
+    id: omen
+    attributes:
+      label: Omen (after pressing Take control)
+      options:
+        - label: Eco, Balanced and Performance each changed the fans within a few seconds
+        - label: Alt + + changed the mode
+        - label: Fan Max, Manual and Curve did what they say
+        - label: Auto fan came back to normal behaviour
+        - label: GPU power level had an effect, or the row is not shown on my model
+        - label: Keyboard lighting matched my keyboard
+        - label: Refresh rate switching worked
+        - label: After the kill switch or Reset all, the fans went back to normal
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything that did not match
+      description: A control that does nothing, a missing row, wrong fan numbers, a temperature that looks wrong.
+  - type: textarea
+    id: report
+    attributes:
+      label: Report Issue file
+      description: Paste the contents, or drag the file into this box.
+      render: text
+    validations:
+      required: true

@@ -1,0 +1,14 @@
+Fonts in this folder
+====================
+
+All of these fonts are licensed under the SIL Open Font License, Version 1.1.
+The licence text is in ..\..\ohman-rs\fonts\OFL.txt. (The copyright line at the top of that file names IBM and applies to
+IBM Plex only; the licence text itself is the same for every font below.)
+
+  Anton-Regular.ttf ....................... Anton, by The Anton Project Authors
+  BarlowSemiCondensed-Regular.ttf, -Bold .. Barlow Semi Condensed, by The Barlow Project Authors
+  BigShouldersStencilDisplay.ttf .......... Big Shoulders Stencil Display, by The Big Shoulders Project Authors
+  SpaceMono-Regular.ttf, -Bold ............ Space Mono, by The Space Mono Project Authors
+
+The fonts may be used, studied, copied and redistributed with software, as long as this notice and
+the licence text travel with them and the fonts are not sold on their own.

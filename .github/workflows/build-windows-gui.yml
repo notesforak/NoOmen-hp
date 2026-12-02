@@ -1,0 +1,47 @@
+name: Build Windows dashboard
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_TARGET_DIR: target/ci
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            gui -> ../target/ci
+            desktop -> ../target/ci
+          cache-on-failure: 'true'
+
+      - name: Build dashboard
+        run: cargo build --release --manifest-path gui/Cargo.toml
+
+      - name: Build tray
+        run: cargo build --release --manifest-path desktop/Cargo.toml --features tray
+
+      - name: Save the exes
+        uses: actions/upload-artifact@v4
+        with:
+          name: hp-charge-limit-gui
+          path: |
+            target/ci/release/hp-charge-limit-gui.exe
+            target/ci/release/hp-charge-limit-tray.exe
+          if-no-files-found: error

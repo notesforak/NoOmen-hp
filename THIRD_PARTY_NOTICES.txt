@@ -1,0 +1,69 @@
+THIRD-PARTY NOTICES - NoOmen
+============================
+
+NoOmen is free software under the GNU General Public License, version 3 or later (see LICENSE).
+It is built from the work of other people. This file says whose, and under which licence each part comes.
+
+NoOmen is not made or endorsed by HP. HP, OMEN and Victus are trademarks of HP Inc.
+
+
+1. Ohman  (the Omen tab)
+------------------------
+  Author ......... P4R1H and the Ohman authors
+  Project ........ https://github.com/P4R1H/Ohman
+  Licence ........ GPL-3.0-or-later (full text: LICENSE-Ohman-GPL-3.0.txt, with Ohman's own header)
+  Used as ........ ohman-rs\ , a Rust port of Ohman 1.3.x. It is linked into the dashboard program as a library.
+                   The Omen tab (modes, fans, lighting, settings, benchmark) is Ohman's work, ported to Rust.
+  Effect ......... Because of this, the whole combined program is distributed under GPL-3.0-or-later.
+                   Anyone who gets the program may also get the source (this repository).
+
+
+2. hp-charge-limit-rs  (the battery charge limiter, tray and CLI)
+-----------------------------------------------------------------
+  Author ......... kralonur and the hp-charge-limit-rs contributors
+  Project ........ https://github.com/kralonur/hp-charge-limit-rs
+  Licence ........ MIT OR Apache-2.0 (LICENSE-MIT and LICENSE-APACHE in this repository, kept as required)
+  Used as ........ src\ , protocol\ , desktop\ , gui\ and packaging\ started from this project and were then changed.
+                   The charge limit service, the CLI, the tray and the firmware interface are theirs.
+  Note ........... The original README is kept as docs\UPSTREAM-README.md. Its "Tested models" table is the work of that
+                   project's users; see the original repository for the current list.
+
+
+3. PawnIO  (optional hardware driver)
+-------------------------------------
+  Author ......... namazso
+  Project ........ https://pawnio.eu  and  https://github.com/namazso/PawnIO
+  Driver ......... NOT part of this repository. NoOmen downloads the signed installer from
+                   https://github.com/namazso/PawnIO.Setup only when the user presses "Install" in Omen > Settings > Driver.
+                   The download is checked for a valid signature by "namazso.eu" before it is run. The user can remove it again.
+  Modules ........ ohman-rs\third_party\PawnIO.Modules\ : signed module binaries from https://github.com/namazso/PawnIO.Modules
+                   (release 0.2.11), unmodified. Licence: LGPL-2.1-or-later (see COPYING in that folder).
+                   The source of the modules is at the address above.
+
+
+4. CapFrameX game list  (benchmark)
+-----------------------------------
+  Project ........ https://github.com/CapFrameX/CapFrameX
+  Licence ........ MIT (ohman-rs\third_party\CapFrameX\LICENSE)
+  Used as ........ ohman-rs\third_party\CapFrameX\games.txt, a list of game executable names and their display names,
+                   derived from CapFrameX's Processes.json. See the README.md beside it.
+
+
+5. Fonts  (all under the SIL Open Font License 1.1)
+---------------------------------------------------
+  IBM Plex Sans, IBM Plex Mono ......... IBM Corp.            ohman-rs\fonts\
+  Anton ................................ The Anton Project Authors
+  Barlow Semi Condensed ................ The Barlow Project Authors
+  Big Shoulders Stencil Display ........ The Big Shoulders Project Authors
+  Space Mono ........................... The Space Mono Project Authors   gui\fonts\
+  The licence text is in ohman-rs\fonts\OFL.txt and applies to every font above (the copyright line in that file names IBM,
+  which applies to IBM Plex only). See also gui\fonts\FONTS-NOTICE.txt.
+
+
+6. Rust libraries
+-----------------
+  Built with Rust crates from crates.io (for example gpui-kit, windows, tiny-skia, fontdue, serde_json, clap, tempfile).
+  Each keeps its own licence. The exact versions are listed in the Cargo.lock files. None of them is copied into this repository.
+
+
+Nothing here changes what the licences above allow or require. If something is missing or wrong, please open an issue.

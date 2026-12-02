@@ -1,0 +1,38 @@
+NoOmen - READ ME FIRST
+======================
+
+NoOmen is a small free app for HP Victus and OMEN laptops.
+It limits battery charging and controls modes, fans and lighting.
+
+HOW TO START
+1. Extract this zip (right-click, Extract All).
+2. Put the folder somewhere permanent, for example Documents\NoOmen.
+   Keep all the files together in that folder.
+3. Double-click  hp-charge-limit-gui.exe  and say Yes to the administrator question.
+   You only need to run this one file. It starts the tray (hp-charge-limit-tray.exe) by itself.
+   If Alt + + (the = key, or + on the number pad) does nothing, run hp-charge-limit-tray.exe once too.
+4. Windows may say "Windows protected your PC" or "Don't run". This is because the app is not code-signed
+   (a certificate costs money), not because it is known to be harmful. Some antivirus programs may flag it too.
+   Only use the copy from the official GitHub page. If you trust it, click More info, then Run anyway.
+5. On the Battery page press Diagnostics first.
+   Omen starts in read-only mode. Nothing changes until you press Take control.
+
+HOW TO REMOVE IT
+Open the app, go to About, press Reset all. Then delete the folder.
+
+GOOD TO KNOW
+- It is tested on one laptop only (Victus 16, RTX 3050). Other models may work differently.
+- Battery limit: it only works while Windows is running. When the laptop is off, some models block charging and some only
+  slow it. If you shut down above your limit (for example above 80%) and plug the charger in again, some laptops go back
+  to normal charging and continue to 100%.
+- Fans: the laptop forgets a custom fan setting after about 120 seconds, so Manual and Curve only hold while NoOmen is
+  running. A fan level of 0 turns the fan off, so do not set 0 and then run a game. Levels from 1 up to about 1800 rpm are
+  raised to that lowest speed. The thermal guard forces max fan on a hot CPU or chassis; keep it on. Watch temperatures the
+  first time you try any fan level.
+- Do not run NoOmen together with OMEN Gaming Hub or Ohman. They do the same job and will not work well together.
+  OMEN Gaming Hub: when you press Take control, NoOmen stops Hub's OMEN-key handler and launcher, so the key and the
+  modes belong to NoOmen. If Hub is not installed, NoOmen works the same.
+  Ohman: close it fully (tray icon too) before starting NoOmen. Only one of them can run at a time.
+- Use it at your own risk. No warranty. See LICENSE and README.md.
+- NoOmen is not affiliated with, made by or endorsed by HP Inc.
+- Report problems on GitHub: github.com/notesforak/NoOmen-hp

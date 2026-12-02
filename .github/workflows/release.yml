@@ -1,0 +1,77 @@
+name: Release
+
+# Push a tag like v0.1.0 and this builds the dashboard and the tray on a Windows runner and attaches them to a draft release.
+# You can also run it by hand (Actions > Release > Run workflow): then it only uploads the zip as a build artifact.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_TARGET_DIR: target/ci
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            gui -> ../target/ci
+            desktop -> ../target/ci
+          cache-on-failure: 'true'
+
+      - name: Build dashboard
+        run: cargo build --release --manifest-path gui/Cargo.toml
+
+      - name: Build tray
+        run: cargo build --release --manifest-path desktop/Cargo.toml --features tray
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { 'dev' }
+          $dir = "dist\NoOmen-$tag"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          Copy-Item target\ci\release\hp-charge-limit-gui.exe, target\ci\release\hp-charge-limit-tray.exe $dir
+          Copy-Item README.md, LICENSE, LICENSE-MIT, LICENSE-APACHE, LICENSE-Ohman-GPL-3.0.txt, THIRD_PARTY_NOTICES.txt $dir
+          Copy-Item "packaging\zip\READ ME FIRST.txt" $dir
+          # OFL 1.1 asks that the notice and licence text travel with the fonts, which are inside the exe.
+          New-Item -ItemType Directory -Force "$dir\fonts" | Out-Null
+          Copy-Item ohman-rs\fonts\OFL.txt "$dir\fonts\"
+          Copy-Item gui\fonts\FONTS-NOTICE.txt "$dir\fonts\"
+          # LGPL-2.1 asks the same of the PawnIO modules and MIT of the CapFrameX list.
+          Copy-Item ohman-rs\third_party "$dir\third_party" -Recurse
+          Compress-Archive -Path $dir -DestinationPath "dist\NoOmen-$tag-win-x64.zip"
+          Get-ChildItem dist
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoOmen
+          path: dist/*.zip
+          if-no-files-found: error
+
+      - name: Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
+          # A draft on purpose: download it, scan it and try it on a real laptop before you publish.
+          draft: true

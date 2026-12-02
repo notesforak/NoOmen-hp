@@ -1,0 +1,59 @@
+name: Bug report
+description: Something in NoOmen does not work
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting it. Before you post anything, look through the logs and remove anything personal
+        (for example your Windows user name inside a folder path).
+  - type: input
+    id: version
+    attributes:
+      label: NoOmen version
+      description: Shown at the top of the About page.
+      placeholder: Version 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Laptop model and board id
+      description: The file made by Omen > Settings > Report Issue contains both. Or run `(Get-CimInstance Win32_BaseBoard).Product` in PowerShell for the board id.
+      placeholder: Victus 16, board 8C58
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      options:
+        - Battery (charge limit)
+        - Omen (modes, fans, lighting, refresh rate, benchmark)
+        - Screen time
+        - Tray / Alt + + hotkey
+        - About / Reset all
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: noomen.log
+      description: The file sits next to the exe. The last hundred lines are usually enough. If the tray is involved, add tray.log as well.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: OMEN Gaming Hub is not running at the same time
+        - label: I pressed Take control on the Omen Home tab (Omen starts read-only)
+        - label: The optional PawnIO driver is installed (Omen > Settings > Driver). Tick this only if it is.

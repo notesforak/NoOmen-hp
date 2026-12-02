@@ -1,0 +1,61 @@
+[package]
+name = "ohman-rs"
+version = "1.3.5"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Ohman in Rust: fan, power, graphics and keyboard control for HP OMEN and Victus laptops"
+build = "build.rs"
+
+# Stand-alone project: not part of any other workspace.
+[workspace]
+
+[dependencies]
+anyhow = "1.0.104"
+# The window (items 7b-8b). Optional, so the CLI build (CHECK.bat) stays fast: build it with CHECK_GUI.bat (--features gui).
+# Pinned exactly after a docs.rs check on 2026-11-29: egui/eframe 0.37.0 (15 Oct 2026) is the latest; 0.36.2 was the pin before.
+eframe = { version = "=0.37.0", optional = true }
+# The tray icon and its menu (item 7a). Optional like eframe. Pinned to 0.23.0 (docs.rs, 2026-11-29; 0.23.1 exists too). It re-exports the menu crate as
+# `tray_icon::menu`. Windows needs the icon created on the thread that runs the message loop: app.rs creates it inside eframe's creation closure.
+tray-icon = { version = "=0.23.0", optional = true, default-features = false }
+# The share card (item 8b) is drawn on the CPU: tiny-skia (paths, PNG encoder; 0.11.4 checked on docs.rs 2026-11-29) and fontdue (glyph bitmaps from the
+# embedded IBM Plex files). Optional like eframe.
+tiny-skia = { version = "=0.11.4", optional = true }
+fontdue = { version = "0.9", optional = true }
+
+[features]
+default = []
+gui = ["dep:eframe", "dep:tray-icon", "dep:tiny-skia", "dep:fontdue"]
+# OMEN-TAB ADDITION (limiter copy only): the share card (ui/card*.rs) and the in-game pill (ui/bench_pill.rs) need no egui, only these two crates.
+card = ["dep:tiny-skia", "dep:fontdue"]
+
+# build.rs: icon + administrator manifest + version info (item 9b). winresource 0.1.31 (docs.rs, 2026-11-29); needs rc.exe (Windows SDK).
+[build-dependencies]
+winresource = "=0.1.31"
+
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.62.2"
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Rpc",
+    "Win32_System_SystemInformation",
+    "Win32_System_Variant",
+    "Win32_System_Wmi",
+]
+# PORT-NOTE: later stages add features here (Power, Registry, Threading, UI_WindowsAndMessaging, Graphics_Gdi, IO, ...).
+# Add each feature in the same session that first uses it, and list it in PROGRESS.md log.
+
+[[bin]]
+name = "ohman-cli"
+path = "src/main.rs"
+
+# The real app (item 9b): window, tray, hotkeys, benchmark. Built only with the `gui` feature (CHECK_GUI.bat / BUILD_FOR_FRIENDS.md).
+[[bin]]
+name = "ohman"
+path = "src/ohman.rs"
+required-features = ["gui"]
+
+[profile.release]
+strip = true
